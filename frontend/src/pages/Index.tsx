@@ -1,17 +1,17 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "../auth/AuthContext";
 
 export default function Index() {
 	const { username, refresh } = useAuth();
-	const navigate = useNavigate();
+	// const navigate = useNavigate();
 
 	const logout = useMutation({
 		mutationFn: () =>
 			fetch("/api/auth/logout", { method: "POST", credentials: "include" }),
 		onSuccess: () => {
 			refresh();
-			//navigate("/login");
+			// navigate("/login");
 		},
 	});
 
